@@ -1,0 +1,289 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 30px 16px;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: 36px;
+  background-color: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(20, 40, 80, 0.08);
+}
+
+.auth-card h1 {
+  margin: 6px 0 10px;
+  color: #123b67;
+}
+
+.auth-description {
+  margin-bottom: 26px;
+  color: #5c6678;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9c4d2;
+  border-radius: 7px;
+}
+
+.auth-card input:focus {
+  border-color: #1769aa;
+  outline: 3px solid rgba(23, 105, 170, 0.15);
+}
+
+.full-button {
+  width: 100%;
+}
+
+.auth-footer {
+  margin: 24px 0 0;
+  text-align: center;
+  color: #5c6678;
+}
+
+.auth-footer a {
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.tickets-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.tickets-container {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 4px 0 8px;
+  color: #123b67;
+}
+
+.page-header p {
+  color: #5c6678;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.primary-link,
+.secondary-link {
+  display: inline-block;
+  padding: 11px 16px;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primary-link {
+  color: white;
+  background-color: #1769aa;
+}
+
+.primary-link:hover {
+  background-color: #105486;
+}
+
+.secondary-link {
+  color: #123b67;
+  background-color: white;
+  border: 1px solid #b9c4d2;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(20, 40, 80, 0.06);
+}
+
+.tickets-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tickets-table th,
+.tickets-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+.tickets-table th {
+  color: #123b67;
+  background-color: #eef5fb;
+  font-size: 14px;
+}
+
+.tickets-table tbody tr:hover {
+  background-color: #f8fbfe;
+}
+
+.description-cell {
+  min-width: 240px;
+  max-width: 380px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pending {
+  color: #7a5100;
+  background-color: #fff1c2;
+}
+
+.status-progress {
+  color: #08547a;
+  background-color: #d9f1ff;
+}
+
+.status-resolved {
+  color: #176133;
+  background-color: #dff5e6;
+}
+
+.status-closed {
+  color: #3e4654;
+  background-color: #e7e9ed;
+}
+
+.info-panel,
+.empty-state {
+  padding: 32px;
+  text-align: center;
+  background-color: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 12px;
+}
+
+.empty-state h2 {
+  color: #123b67;
+}
+
+.empty-state p {
+  margin-bottom: 24px;
+  color: #5c6678;
+}
+
+@media (max-width: 700px) {
+  .page-header {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.register-card {
+  width: min(650px, 100%);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.auth-card input,
+.auth-card select {
+  width: 100%;
+  padding: 12px;
+  color: #172033;
+  background-color: white;
+  border: 1px solid #b9c4d2;
+  border-radius: 7px;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  border-color: #1769aa;
+  outline: 3px solid rgba(23, 105, 170, 0.15);
+}
+
+.form-message-error {
+  color: #8b1e1e;
+  background-color: #fde8e8;
+  border-color: #efb7b7;
+}
+
+@media (max-width: 620px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.requester-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding: 18px;
+  background-color: #f1f7fc;
+  border: 1px solid #d1e1ef;
+  border-left: 5px solid #1769aa;
+  border-radius: 9px;
+}
+
+.requester-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.requester-card span {
+  color: #657184;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.requester-card strong {
+  color: #123b67;
+  overflow-wrap: anywhere;
+}
+
+.form-message-error {
+  color: #8b1e1e;
+  background-color: #fde8e8;
+  border-color: #efb7b7;
+}
+
+.form-message-success {
+  color: #176133;
+  background-color: #e4f7e9;
+  border-color: #b7e2c3;
+}
+
+@media (max-width: 650px) {
+  .requester-card {
+    grid-template-columns: 1fr;
+  }
+}
