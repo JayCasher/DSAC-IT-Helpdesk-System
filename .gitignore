@@ -1,3 +1,13 @@
+# Environment files
+.env
+server/.env
+
+# Node modules
+node_modules
+server/node_modules
+
+# Build folders
+dist
 # Logs
 logs
 *.log
