@@ -18,6 +18,8 @@ function Dashboard() {
 
   const [recentTickets, setRecentTickets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
@@ -118,6 +120,18 @@ function Dashboard() {
 
     return "dashboard-priority dashboard-priority-low";
   };
+
+  const filteredTickets = recentTickets.filter((ticket) => {
+  const matchesSearch =
+    ticket.category?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    ticket.ticket_id?.toString().includes(searchTerm);
+
+  const matchesStatus =
+    statusFilter === "All" ||
+    ticket.status === statusFilter;
+
+  return matchesSearch && matchesStatus;
+});
 
   const formatDate = (dateValue) => {
     if (!dateValue) {
@@ -331,6 +345,26 @@ function Dashboard() {
                       Your five most recently submitted support
                       requests.
                     </p>
+                    <div className="dashboard-ticket-controls">
+  <input
+    type="text"
+    placeholder="Search ticket..."
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+    className="dashboard-search"
+  />
+
+  <select
+    value={statusFilter}
+    onChange={(e) => setStatusFilter(e.target.value)}
+    className="dashboard-filter"
+  >
+    <option value="All">All Statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="In Progress">In Progress</option>
+    <option value="Resolved">Resolved</option>
+  </select>
+</div>
                   </div>
 
                   <Link
@@ -372,47 +406,43 @@ function Dashboard() {
                         </tr>
                       </thead>
 
-                      <tbody>
-                        {recentTickets.map((ticket) => (
-                          <tr key={ticket.ticket_id}>
-                            <td>
-                              <span className="dashboard-ticket-number">
-                                #{ticket.ticket_id}
-                              </span>
-                            </td>
+<tbody>
+  {filteredTickets.length > 0 ? (
+    filteredTickets.map((ticket) => (
+      <tr key={ticket.ticket_id}>
+        <td>
+          <span className="dashboard-ticket-number">
+            #{ticket.ticket_id}
+          </span>
+        </td>
 
-                            <td>
-                              <strong>
-                                {ticket.category}
-                              </strong>
-                            </td>
+        <td>
+          <strong>{ticket.category}</strong>
+        </td>
 
-                            <td>
-                              <span
-                                className={getPriorityClass(
-                                  ticket.priority
-                                )}
-                              >
-                                {ticket.priority}
-                              </span>
-                            </td>
+        <td>
+          <span className={getPriorityClass(ticket.priority)}>
+            {ticket.priority}
+          </span>
+        </td>
 
-                            <td>
-                              <span
-                                className={getStatusClass(
-                                  ticket.status
-                                )}
-                              >
-                                {ticket.status}
-                              </span>
-                            </td>
+        <td>
+          <span className={getStatusClass(ticket.status)}>
+            {ticket.status}
+          </span>
+        </td>
 
-                            <td>
-                              {formatDate(ticket.created_at)}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
+        <td>{formatDate(ticket.created_at)}</td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="5" style={{ textAlign: "center", padding: "30px" }}>
+        No tickets found
+      </td>
+    </tr>
+  )}
+</tbody>
                     </table>
                   </div>
                 )}
@@ -516,3 +546,4 @@ function Dashboard() {
 }
 
 export default Dashboard;
+

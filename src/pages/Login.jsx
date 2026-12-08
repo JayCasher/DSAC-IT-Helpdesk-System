@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import "./Login.css";
 
 function Login() {
   const navigate = useNavigate();
@@ -57,15 +58,98 @@ function Login() {
     }
   };
 
-  return (
-    <main className="auth-page">
-      <section className="auth-card">
-        <p className="eyebrow">DSAC IT Helpdesk</p>
+ return (
+  <main className="auth-page">
 
-        <h1>Welcome Back</h1>
+   <header className="login-topbar">
+
+  <div className="login-topbar-inner">
+
+<div className="login-brand">
+
+  <div className="login-brand-mark">
+    DSAC
+  </div>
+
+  <div className="login-logo">
+
+    <strong>IT Helpdesk System</strong>
+
+    <small>
+      Department of Sport, Arts and Culture
+    </small>
+
+  </div>
+
+</div>
+
+    <div className="login-links">
+      <Link to="/">Login</Link>
+      <Link to="/register">Register</Link>
+    </div>
+
+  </div>
+
+</header>
+
+    <div className="login-layout">
+
+      <section className="login-welcome">
+
+  <span className="login-badge">
+    Department of Sport, Arts and Culture
+  </span>
+
+  <p className="hero-tagline">
+    Digital Support Platform
+  </p>
+
+  <h1>
+    Welcome to the DSAC IT Helpdesk System
+  </h1>
+
+        <p>
+          A centralized platform for employees to report,
+          monitor and manage ICT support requests across
+          the Department of Sport, Arts and Culture.
+        </p>
+
+        <div className="login-features">
+
+          <div className="feature-item">
+            ✅ Submit support requests instantly
+          </div>
+
+          <div className="feature-item">
+            ✅ Track ticket progress in real time
+          </div>
+
+          <div className="feature-item">
+            ✅ Faster IT issue resolution
+          </div>
+
+          <div className="feature-item">
+            ✅ Secure employee support portal
+          </div>
+
+        </div>
+
+        <div className="system-info">
+          Olympic Towers • Polokwane
+        </div>
+
+      </section>
+
+      <section className="auth-card">
+
+        <p className="eyebrow">
+          DSAC IT HELPDESK
+        </p>
+
+        <h2>Welcome Back</h2>
 
         <p className="auth-description">
-          Sign in to submit and track IT support requests.
+          Sign in to submit and track support requests.
         </p>
 
         {message && (
@@ -78,42 +162,43 @@ function Login() {
         )}
 
         <form onSubmit={handleLogin}>
+
           <div className="form-group">
+
             <label htmlFor="email">
-              Email address
+              Email Address
             </label>
 
             <input
               id="email"
-              name="email"
               type="email"
               value={email}
               onChange={(event) =>
                 setEmail(event.target.value)
               }
               placeholder="Enter your work email"
-              autoComplete="email"
               required
             />
+
           </div>
 
           <div className="form-group">
+
             <label htmlFor="password">
               Password
             </label>
 
             <input
               id="password"
-              name="password"
               type="password"
               value={password}
               onChange={(event) =>
                 setPassword(event.target.value)
               }
               placeholder="Enter your password"
-              autoComplete="current-password"
               required
             />
+
           </div>
 
           <button
@@ -121,8 +206,11 @@ function Login() {
             type="submit"
             disabled={submitting}
           >
-            {submitting ? "Signing in..." : "Sign In"}
+            {submitting
+              ? "Signing In..."
+              : "Sign In"}
           </button>
+
         </form>
 
         <p className="auth-footer">
@@ -131,9 +219,13 @@ function Login() {
             Register here
           </Link>
         </p>
+
       </section>
-    </main>
-  );
+
+    </div>
+
+  </main>
+);
 }
 
 export default Login;

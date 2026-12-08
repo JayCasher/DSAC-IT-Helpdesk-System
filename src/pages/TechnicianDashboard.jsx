@@ -8,15 +8,21 @@ function TechnicianDashboard() {
 
   const [technician, setTechnician] = useState(null);
   const [tickets, setTickets] = useState([]);
-  const [loading, setLoading] = useState(true);
+const [technicianStats, setTechnicianStats] = useState([]);
+const [loading, setLoading] = useState(true);
 
   const loadTickets = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/tickets"
-      );
+const [ticketsResponse, performanceResponse] =
+  await Promise.all([
+    axios.get("http://localhost:5000/api/tickets"),
+    axios.get(
+      "http://localhost:5000/api/tickets/technician-performance"
+    ),
+  ]);
 
-      setTickets(response.data);
+setTickets(ticketsResponse.data);
+setTechnicianStats(performanceResponse.data);
     } catch (error) {
       console.error(error);
       alert("Could not load tickets");
@@ -228,6 +234,70 @@ function TechnicianDashboard() {
             </small>
           </div>
         </section>
+
+        <section className="technician-leaderboard-card">
+
+  <div className="technician-card-heading">
+
+    <div>
+      <span>PERFORMANCE</span>
+      <h2>Technician Leaderboard</h2>
+      <p>Resolved ticket statistics.</p>
+    </div>
+
+  </div>
+
+  {technicianStats.length > 0 ? (
+
+    <table className="technician-table">
+
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Technician</th>
+          <th>Resolved Tickets</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        {technicianStats.map((tech, index) => (
+
+          <tr key={index}>
+
+            <td>
+              {index === 0
+                ? "🥇"
+                : index === 1
+                ? "🥈"
+                : index === 2
+                ? "🥉"
+                : index + 1}
+            </td>
+
+            <td>{tech.assigned_to}</td>
+
+            <td>
+              <strong>
+                {tech.resolved_count}
+              </strong>
+            </td>
+
+          </tr>
+
+        ))}
+
+      </tbody>
+
+    </table>
+
+  ) : (
+
+    <p>No technician statistics available.</p>
+
+  )}
+
+</section>
 
         <section className="technician-ticket-card">
           <div className="technician-card-heading">

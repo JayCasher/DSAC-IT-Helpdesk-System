@@ -329,4 +329,26 @@ router.put("/status/:id", (req, res) => {
   );
 });
 
+router.get("/technician-performance", async (req, res) => {
+  try {
+    const [results] = await db.promise().query(`
+      SELECT
+        assigned_to,
+        COUNT(*) AS resolved_count
+      FROM tickets
+      WHERE status = 'Resolved'
+      AND assigned_to IS NOT NULL
+      GROUP BY assigned_to
+      ORDER BY resolved_count DESC
+    `);
+
+    res.json(results);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Failed to load technician performance"
+    });
+  }
+});
+
 module.exports = router;

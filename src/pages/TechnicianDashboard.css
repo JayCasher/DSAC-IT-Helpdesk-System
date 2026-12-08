@@ -723,3 +723,18 @@
     padding: 18px 12px;
   }
 }
+
+.technician-leaderboard-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.technician-leaderboard-card table {
+    width: 100%;
+}
+
+.technician-leaderboard-card strong {
+    color: #0f5ea8;
+}

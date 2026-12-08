@@ -892,3 +892,22 @@
     flex-direction: column;
   }
 }
+.dashboard-ticket-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.dashboard-search,
+.dashboard-filter {
+  padding: 10px 14px;
+  border: 1px solid #dbe3ec;
+  border-radius: 10px;
+  font-size: 14px;
+  background: white;
+}
+
+.dashboard-search {
+  min-width: 220px;
+}
